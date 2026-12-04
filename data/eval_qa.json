@@ -1,34 +1,1050 @@
 [
   {
     "question": "How many days a week can employees work remotely?",
-    "expected_keywords": ["five", "5"]
+    "expected_keywords": [
+      "five"
+    ],
+    "expected_answer": "Employees may work remotely up to five days a week, subject to manager approval.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "remote_days"
+  },
+  {
+    "question": "Up to how many days per week are full-time employees eligible to work remotely?",
+    "expected_keywords": [
+      "five"
+    ],
+    "expected_answer": "Employees may work remotely up to five days a week, subject to manager approval.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "remote_days"
+  },
+  {
+    "question": "What is the maximum number of remote work days allowed per week?",
+    "expected_keywords": [
+      "five"
+    ],
+    "expected_answer": "Employees may work remotely up to five days a week, subject to manager approval.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "remote_days"
+  },
+  {
+    "question": "During what hours must remote employees be reachable?",
+    "expected_keywords": [
+      "10:00 am",
+      "4:00 pm"
+    ],
+    "expected_answer": "Employees must be reachable during core hours, from 10:00 AM to 4:00 PM in their local time zone.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "core_hours"
+  },
+  {
+    "question": "What are the core working hours employees must be available during?",
+    "expected_keywords": [
+      "10:00 am",
+      "4:00 pm"
+    ],
+    "expected_answer": "Employees must be reachable during core hours, from 10:00 AM to 4:00 PM in their local time zone.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "core_hours"
+  },
+  {
+    "question": "Between what times must employees be reachable in their local time zone?",
+    "expected_keywords": [
+      "10:00 am",
+      "4:00 pm"
+    ],
+    "expected_answer": "Employees must be reachable during core hours, from 10:00 AM to 4:00 PM in their local time zone.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "core_hours"
+  },
+  {
+    "question": "How long is the in-office onboarding period for new hires before they can go remote?",
+    "expected_keywords": [
+      "30-day"
+    ],
+    "expected_answer": "New hires must complete a 30-day in-office onboarding period before switching to a remote schedule.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "onboarding_period"
+  },
+  {
+    "question": "How many days must a new hire work in-office before switching to a remote schedule?",
+    "expected_keywords": [
+      "30-day"
+    ],
+    "expected_answer": "New hires must complete a 30-day in-office onboarding period before switching to a remote schedule.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "onboarding_period"
+  },
+  {
+    "question": "What is the onboarding period new hires must complete before remote eligibility?",
+    "expected_keywords": [
+      "30-day"
+    ],
+    "expected_answer": "New hires must complete a 30-day in-office onboarding period before switching to a remote schedule.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "onboarding_period"
   },
   {
     "question": "After how many days of employment are employees eligible for health insurance?",
-    "expected_keywords": ["90"]
+    "expected_keywords": [
+      "90"
+    ],
+    "expected_answer": "Employees become eligible for health insurance coverage after 90 days of continuous employment.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_eligibility"
+  },
+  {
+    "question": "How many days of continuous employment are required before health insurance eligibility begins?",
+    "expected_keywords": [
+      "90"
+    ],
+    "expected_answer": "Employees become eligible for health insurance coverage after 90 days of continuous employment.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_eligibility"
+  },
+  {
+    "question": "When do employees become eligible for health insurance coverage?",
+    "expected_keywords": [
+      "90"
+    ],
+    "expected_answer": "Employees become eligible for health insurance coverage after 90 days of continuous employment.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_eligibility"
+  },
+  {
+    "question": "What percentage of the employee's health insurance premium does the company cover?",
+    "expected_keywords": [
+      "100%",
+      "50%"
+    ],
+    "expected_answer": "The company covers 100% of the employee's premium and 50% of dependents' premiums.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_premium_split"
+  },
+  {
+    "question": "How much of an employee's own premium versus their dependents' premiums does the company pay?",
+    "expected_keywords": [
+      "100%",
+      "50%"
+    ],
+    "expected_answer": "The company covers 100% of the employee's premium and 50% of dependents' premiums.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_premium_split"
+  },
+  {
+    "question": "What share of dependents' insurance premiums does the company cover?",
+    "expected_keywords": [
+      "100%",
+      "50%"
+    ],
+    "expected_answer": "The company covers 100% of the employee's premium and 50% of dependents' premiums.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_premium_split"
+  },
+  {
+    "question": "Does health insurance coverage include dental and vision?",
+    "expected_keywords": [
+      "dental",
+      "vision"
+    ],
+    "expected_answer": "Health insurance coverage includes dental and vision as standard, with no additional opt-in required.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_coverage_scope"
+  },
+  {
+    "question": "Is dental and vision coverage included by default, or does it require opting in?",
+    "expected_keywords": [
+      "dental",
+      "vision"
+    ],
+    "expected_answer": "Health insurance coverage includes dental and vision as standard, with no additional opt-in required.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_coverage_scope"
+  },
+  {
+    "question": "What types of coverage are included standard with health insurance?",
+    "expected_keywords": [
+      "dental",
+      "vision"
+    ],
+    "expected_answer": "Health insurance coverage includes dental and vision as standard, with no additional opt-in required.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "insurance_coverage_scope"
   },
   {
     "question": "What is the annual learning stipend amount?",
-    "expected_keywords": ["15,000", "15000"]
+    "expected_keywords": [
+      "15,000",
+      "15000"
+    ],
+    "expected_answer": "Every employee receives an annual learning stipend of INR 15,000.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_amount"
+  },
+  {
+    "question": "How much is the yearly learning and development stipend per employee?",
+    "expected_keywords": [
+      "15,000",
+      "15000"
+    ],
+    "expected_answer": "Every employee receives an annual learning stipend of INR 15,000.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_amount"
+  },
+  {
+    "question": "What amount can employees spend annually on courses and certifications through the learning stipend?",
+    "expected_keywords": [
+      "15,000",
+      "15000"
+    ],
+    "expected_answer": "Every employee receives an annual learning stipend of INR 15,000.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_amount"
+  },
+  {
+    "question": "Does unused learning stipend roll over to the next year?",
+    "expected_keywords": [
+      "does not roll over",
+      "roll over"
+    ],
+    "expected_answer": "Unused learning stipend does not roll over to the following year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_rollover"
+  },
+  {
+    "question": "What happens to unused learning stipend at the end of the year?",
+    "expected_keywords": [
+      "does not roll over",
+      "roll over"
+    ],
+    "expected_answer": "Unused learning stipend does not roll over to the following year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_rollover"
+  },
+  {
+    "question": "Can employees carry over unused learning stipend into the following year?",
+    "expected_keywords": [
+      "does not roll over",
+      "roll over"
+    ],
+    "expected_answer": "Unused learning stipend does not roll over to the following year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_rollover"
+  },
+  {
+    "question": "Within how many days of purchase must learning stipend reimbursement requests be submitted?",
+    "expected_keywords": [
+      "60 days"
+    ],
+    "expected_answer": "Reimbursement requests for the learning stipend must be submitted within 60 days of purchase.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_reimbursement_window"
+  },
+  {
+    "question": "What is the deadline for submitting a learning stipend reimbursement request after a purchase?",
+    "expected_keywords": [
+      "60 days"
+    ],
+    "expected_answer": "Reimbursement requests for the learning stipend must be submitted within 60 days of purchase.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_reimbursement_window"
+  },
+  {
+    "question": "How long do employees have to file a reimbursement request after spending the learning stipend?",
+    "expected_keywords": [
+      "60 days"
+    ],
+    "expected_answer": "Reimbursement requests for the learning stipend must be submitted within 60 days of purchase.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "stipend_reimbursement_window"
   },
   {
     "question": "How much paid time off do employees accrue per month?",
-    "expected_keywords": ["1.5"]
+    "expected_keywords": [
+      "1.5"
+    ],
+    "expected_answer": "Employees accrue 1.5 days of paid time off per month.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_accrual"
+  },
+  {
+    "question": "What is the monthly PTO accrual rate for employees?",
+    "expected_keywords": [
+      "1.5"
+    ],
+    "expected_answer": "Employees accrue 1.5 days of paid time off per month.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_accrual"
+  },
+  {
+    "question": "How many PTO days does an employee earn each month?",
+    "expected_keywords": [
+      "1.5"
+    ],
+    "expected_answer": "Employees accrue 1.5 days of paid time off per month.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_accrual"
+  },
+  {
+    "question": "What is the annual cap on accrued paid time off?",
+    "expected_keywords": [
+      "18 days"
+    ],
+    "expected_answer": "Paid time off accrual is capped at 18 days per year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_cap"
+  },
+  {
+    "question": "How many PTO days can an employee accrue in a year at most?",
+    "expected_keywords": [
+      "18 days"
+    ],
+    "expected_answer": "Paid time off accrual is capped at 18 days per year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_cap"
+  },
+  {
+    "question": "Is there a yearly limit on how much PTO employees can accrue?",
+    "expected_keywords": [
+      "18 days"
+    ],
+    "expected_answer": "Paid time off accrual is capped at 18 days per year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_cap"
+  },
+  {
+    "question": "How many unused PTO days can be carried over into the next calendar year?",
+    "expected_keywords": [
+      "carried over"
+    ],
+    "expected_answer": "Unused PTO up to 5 days may be carried over into the next calendar year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_carryover"
+  },
+  {
+    "question": "What is the maximum number of PTO days employees can roll into the following year?",
+    "expected_keywords": [
+      "carried over"
+    ],
+    "expected_answer": "Unused PTO up to 5 days may be carried over into the next calendar year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_carryover"
+  },
+  {
+    "question": "Up to how many PTO days may be carried over year to year?",
+    "expected_keywords": [
+      "carried over"
+    ],
+    "expected_answer": "Unused PTO up to 5 days may be carried over into the next calendar year.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "pto_carryover"
+  },
+  {
+    "question": "Is there a cap on the number of sick leave days employees can take?",
+    "expected_keywords": [
+      "no cap"
+    ],
+    "expected_answer": "There is no cap on sick leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "sick_leave_cap"
+  },
+  {
+    "question": "Does the policy limit how much sick leave an employee can use?",
+    "expected_keywords": [
+      "no cap"
+    ],
+    "expected_answer": "There is no cap on sick leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "sick_leave_cap"
+  },
+  {
+    "question": "What is the maximum amount of sick leave allowed per year?",
+    "expected_keywords": [
+      "no cap"
+    ],
+    "expected_answer": "There is no cap on sick leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "sick_leave_cap"
+  },
+  {
+    "question": "After how many consecutive sick days is a manager's sign-off required?",
+    "expected_keywords": [
+      "3 consecutive days",
+      "three consecutive"
+    ],
+    "expected_answer": "Absences longer than 3 consecutive days require a manager's sign-off.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "sick_leave_signoff"
+  },
+  {
+    "question": "How many consecutive days of sick leave trigger a requirement for manager approval?",
+    "expected_keywords": [
+      "3 consecutive days",
+      "three consecutive"
+    ],
+    "expected_answer": "Absences longer than 3 consecutive days require a manager's sign-off.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "sick_leave_signoff"
+  },
+  {
+    "question": "What sick-leave duration requires a manager's sign-off?",
+    "expected_keywords": [
+      "3 consecutive days",
+      "three consecutive"
+    ],
+    "expected_answer": "Absences longer than 3 consecutive days require a manager's sign-off.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "sick_leave_signoff"
   },
   {
     "question": "What is the home office equipment allowance for new employees?",
-    "expected_keywords": ["20,000", "20000"]
+    "expected_keywords": [
+      "20,000",
+      "20000"
+    ],
+    "expected_answer": "New employees receive a one-time home office allowance of INR 20,000.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "equipment_allowance"
   },
   {
-    "question": "How many weeks of paid parental leave do primary caregivers get?",
-    "expected_keywords": ["26"]
+    "question": "How much is the one-time home office allowance given to new hires?",
+    "expected_keywords": [
+      "20,000",
+      "20000"
+    ],
+    "expected_answer": "New employees receive a one-time home office allowance of INR 20,000.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "equipment_allowance"
+  },
+  {
+    "question": "What amount do new employees receive to set up their home office?",
+    "expected_keywords": [
+      "20,000",
+      "20000"
+    ],
+    "expected_answer": "New employees receive a one-time home office allowance of INR 20,000.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "equipment_allowance"
+  },
+  {
+    "question": "Who owns the laptops provided to employees?",
+    "expected_keywords": [
+      "company property"
+    ],
+    "expected_answer": "Laptops are provided directly by the company and remain company property.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "equipment_ownership"
+  },
+  {
+    "question": "Do company-provided laptops remain company property?",
+    "expected_keywords": [
+      "company property"
+    ],
+    "expected_answer": "Laptops are provided directly by the company and remain company property.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "equipment_ownership"
+  },
+  {
+    "question": "Are employee laptops owned by the employee or the company?",
+    "expected_keywords": [
+      "company property"
+    ],
+    "expected_answer": "Laptops are provided directly by the company and remain company property.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "equipment_ownership"
   },
   {
     "question": "How often are performance reviews conducted?",
-    "expected_keywords": ["twice", "april", "october"]
+    "expected_keywords": [
+      "twice",
+      "april",
+      "october"
+    ],
+    "expected_answer": "Performance reviews are conducted twice a year, in April and October.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_frequency"
   },
   {
-    "question": "How many consecutive sick days trigger a requirement for manager sign-off?",
-    "expected_keywords": ["3", "three"]
+    "question": "In which months are performance reviews held?",
+    "expected_keywords": [
+      "twice",
+      "april",
+      "october"
+    ],
+    "expected_answer": "Performance reviews are conducted twice a year, in April and October.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_frequency"
+  },
+  {
+    "question": "How many times a year do performance reviews take place?",
+    "expected_keywords": [
+      "twice",
+      "april",
+      "october"
+    ],
+    "expected_answer": "Performance reviews are conducted twice a year, in April and October.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_frequency"
+  },
+  {
+    "question": "What rating scale is used for performance reviews?",
+    "expected_keywords": [
+      "five-point",
+      "five point"
+    ],
+    "expected_answer": "Performance ratings use a five-point scale.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_rating_scale"
+  },
+  {
+    "question": "How many points are on the performance rating scale?",
+    "expected_keywords": [
+      "five-point",
+      "five point"
+    ],
+    "expected_answer": "Performance ratings use a five-point scale.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_rating_scale"
+  },
+  {
+    "question": "Is the performance review rating scale numeric, and if so, out of how many points?",
+    "expected_keywords": [
+      "five-point",
+      "five point"
+    ],
+    "expected_answer": "Performance ratings use a five-point scale.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_rating_scale"
+  },
+  {
+    "question": "When do compensation adjustments from performance reviews take effect?",
+    "expected_keywords": [
+      "month following"
+    ],
+    "expected_answer": "Compensation adjustments tied to performance reviews take effect the month following the review cycle.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_comp_timing"
+  },
+  {
+    "question": "How soon after a review cycle do pay adjustments take effect?",
+    "expected_keywords": [
+      "month following"
+    ],
+    "expected_answer": "Compensation adjustments tied to performance reviews take effect the month following the review cycle.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_comp_timing"
+  },
+  {
+    "question": "What is the timing for compensation changes resulting from a performance review?",
+    "expected_keywords": [
+      "month following"
+    ],
+    "expected_answer": "Compensation adjustments tied to performance reviews take effect the month following the review cycle.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "review_comp_timing"
+  },
+  {
+    "question": "How many weeks of paid parental leave do primary caregivers get?",
+    "expected_keywords": [
+      "26 weeks"
+    ],
+    "expected_answer": "Primary caregivers are entitled to 26 weeks of paid parental leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_primary"
+  },
+  {
+    "question": "What is the paid parental leave entitlement for a primary caregiver?",
+    "expected_keywords": [
+      "26 weeks"
+    ],
+    "expected_answer": "Primary caregivers are entitled to 26 weeks of paid parental leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_primary"
+  },
+  {
+    "question": "How long is paid parental leave for employees who are the primary caregiver?",
+    "expected_keywords": [
+      "26 weeks"
+    ],
+    "expected_answer": "Primary caregivers are entitled to 26 weeks of paid parental leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_primary"
+  },
+  {
+    "question": "How many weeks of paid parental leave do secondary caregivers get?",
+    "expected_keywords": [
+      "4 weeks"
+    ],
+    "expected_answer": "Secondary caregivers are entitled to 4 weeks of paid parental leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_secondary"
+  },
+  {
+    "question": "What is the parental leave entitlement for a secondary caregiver?",
+    "expected_keywords": [
+      "4 weeks"
+    ],
+    "expected_answer": "Secondary caregivers are entitled to 4 weeks of paid parental leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_secondary"
+  },
+  {
+    "question": "How long is paid parental leave for an employee who is a secondary caregiver?",
+    "expected_keywords": [
+      "4 weeks"
+    ],
+    "expected_answer": "Secondary caregivers are entitled to 4 weeks of paid parental leave.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_secondary"
+  },
+  {
+    "question": "Within how many months of a child's birth or adoption must parental leave be taken?",
+    "expected_keywords": [
+      "12 months"
+    ],
+    "expected_answer": "Parental leave must be taken within 12 months of the child's birth or adoption.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_window"
+  },
+  {
+    "question": "What is the deadline for using parental leave after a child's birth or adoption?",
+    "expected_keywords": [
+      "12 months"
+    ],
+    "expected_answer": "Parental leave must be taken within 12 months of the child's birth or adoption.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_window"
+  },
+  {
+    "question": "How long after a birth or adoption can an employee still take parental leave?",
+    "expected_keywords": [
+      "12 months"
+    ],
+    "expected_answer": "Parental leave must be taken within 12 months of the child's birth or adoption.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "parental_leave_window"
+  },
+  {
+    "question": "Is manager approval required for an employee to work remotely?",
+    "expected_keywords": [
+      "manager approval"
+    ],
+    "expected_answer": "Remote work eligibility is subject to manager approval.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "remote_manager_approval"
+  },
+  {
+    "question": "Whose approval is required before an employee can work remotely?",
+    "expected_keywords": [
+      "manager approval"
+    ],
+    "expected_answer": "Remote work eligibility is subject to manager approval.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "remote_manager_approval"
+  },
+  {
+    "question": "Does remote work eligibility depend on manager sign-off?",
+    "expected_keywords": [
+      "manager approval"
+    ],
+    "expected_answer": "Remote work eligibility is subject to manager approval.",
+    "question_type": "factual",
+    "is_answerable": true,
+    "fact_key": "remote_manager_approval"
+  },
+  {
+    "question": "How many days a week can employees work remotely, and during what hours must they be reachable?",
+    "expected_keywords": [
+      "five",
+      "10:00 am",
+      "4:00 pm"
+    ],
+    "expected_answer": "Employees may work remotely up to five days a week and must be reachable during core hours, 10:00 AM to 4:00 PM in their local time zone.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "After how many days are employees eligible for health insurance, and what percentage of the premium does the company cover for the employee?",
+    "expected_keywords": [
+      "90",
+      "100%"
+    ],
+    "expected_answer": "Employees are eligible for health insurance after 90 days of continuous employment, and the company covers 100% of the employee's premium.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "What is the annual learning stipend amount, and within how many days must reimbursement requests be submitted?",
+    "expected_keywords": [
+      "15,000",
+      "60 days"
+    ],
+    "expected_answer": "The annual learning stipend is INR 15,000, and reimbursement requests must be submitted within 60 days of purchase.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "How many days of PTO do employees accrue per month, and what is the annual cap?",
+    "expected_keywords": [
+      "1.5",
+      "18 days"
+    ],
+    "expected_answer": "Employees accrue 1.5 days of PTO per month, capped at 18 days per year.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "How many PTO days can be carried over to the next year, and after how many consecutive sick days is manager sign-off required?",
+    "expected_keywords": [
+      "carried over",
+      "3 consecutive"
+    ],
+    "expected_answer": "Up to 5 days of unused PTO may be carried over, and absences longer than 3 consecutive sick days require a manager's sign-off.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "What is the home office allowance for new employees, and who owns the laptops provided?",
+    "expected_keywords": [
+      "20,000",
+      "company property"
+    ],
+    "expected_answer": "New employees get a one-time home office allowance of INR 20,000, and laptops are provided by the company and remain company property.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "How often are performance reviews conducted, and what scale is used for ratings?",
+    "expected_keywords": [
+      "twice",
+      "five-point"
+    ],
+    "expected_answer": "Performance reviews are conducted twice a year and ratings use a five-point scale.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "In which months are performance reviews conducted, and when do resulting compensation adjustments take effect?",
+    "expected_keywords": [
+      "april",
+      "october",
+      "month following"
+    ],
+    "expected_answer": "Performance reviews are conducted in April and October, and compensation adjustments take effect the month following the review cycle.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "How many weeks of paid parental leave do primary caregivers get compared to secondary caregivers?",
+    "expected_keywords": [
+      "26 weeks",
+      "4 weeks"
+    ],
+    "expected_answer": "Primary caregivers get 26 weeks of paid parental leave, while secondary caregivers get 4 weeks.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "How many weeks of paid parental leave do primary caregivers receive, and within how many months of the birth or adoption must it be used?",
+    "expected_keywords": [
+      "26 weeks",
+      "12 months"
+    ],
+    "expected_answer": "Primary caregivers receive 26 weeks of paid parental leave, which must be taken within 12 months of the child's birth or adoption.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "Before switching to a remote schedule, how many days must new hires spend onboarding in-office, and how many days a week can they then work remotely?",
+    "expected_keywords": [
+      "30-day",
+      "five"
+    ],
+    "expected_answer": "New hires must complete a 30-day in-office onboarding period, after which they may work remotely up to five days a week.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "Does health insurance coverage include dental and vision, and what percentage of dependents' premiums does the company cover?",
+    "expected_keywords": [
+      "dental",
+      "vision",
+      "50%"
+    ],
+    "expected_answer": "Health insurance includes dental and vision as standard, and the company covers 50% of dependents' premiums.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "What is the annual learning stipend amount, and does unused stipend roll over to the next year?",
+    "expected_keywords": [
+      "15,000",
+      "roll over"
+    ],
+    "expected_answer": "The annual learning stipend is INR 15,000, and unused stipend does not roll over to the following year.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "Is there a cap on sick leave days, and what is the annual cap on accrued PTO?",
+    "expected_keywords": [
+      "no cap",
+      "18 days"
+    ],
+    "expected_answer": "There is no cap on sick leave, while accrued PTO is capped at 18 days per year.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "What is the home office equipment allowance amount, and what is the separate annual learning stipend amount?",
+    "expected_keywords": [
+      "20,000",
+      "15,000"
+    ],
+    "expected_answer": "The home office equipment allowance is INR 20,000, separate from the annual learning stipend of INR 15,000.",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "fact_key": null
+  },
+  {
+    "question": "Does the company provide a 401(k) or retirement savings match?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Is there a dress code policy for the office?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the referral bonus amount for employee referrals?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Does the company offer stock options or equity grants?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the policy on bereavement leave?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "How many paid company holidays are there per year?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Is there a gym membership reimbursement benefit?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the overtime pay policy for non-exempt employees?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Does the company cover relocation expenses for new hires?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the policy on jury duty leave?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Is visa sponsorship available for international candidates?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the employee discount program for company products?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "How much is the annual performance bonus, in dollar terms?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Is there a pet-friendly office policy?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the company's policy on volunteer time off?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Does the company provide childcare subsidies?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "What is the dress code for client-facing roles?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Is there a formal mentorship program for new employees?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Does the company provide a remote work stipend for international contractors?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
+  },
+  {
+    "question": "Does the company offer tuition reimbursement for a full degree program?",
+    "expected_keywords": [],
+    "expected_answer": "Not mentioned in the document.",
+    "question_type": "out_of_scope",
+    "is_answerable": false,
+    "fact_key": null
   }
 ]
