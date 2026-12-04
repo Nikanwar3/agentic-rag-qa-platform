@@ -9,6 +9,11 @@ def _int(name: str, default: int) -> int:
     return int(os.getenv(name, str(default)))
 
 
+def _int_or_none(name: str) -> int | None:
+    value = os.getenv(name)
+    return int(value) if value else None
+
+
 class Settings:
     """Central, env-driven configuration. Every value has a sensible local
     default so the app runs out of the box with zero required env vars —
@@ -40,6 +45,20 @@ class Settings:
     kafka_bootstrap_servers: str | None = os.getenv("KAFKA_BOOTSTRAP_SERVERS") or None
     kafka_ingestion_topic: str = os.getenv("KAFKA_INGESTION_TOPIC", "document-ingestion-requests")
     kafka_completed_topic: str = os.getenv("KAFKA_COMPLETED_TOPIC", "document-ingestion-completed")
+
+    # --- RBAC / access control ---
+    # API key for the auto-seeded bootstrap admin (see app/database.py
+    # _seed_default_admin). Change this in any real deployment.
+    default_admin_api_key: str = os.getenv("DEFAULT_ADMIN_API_KEY", "admin-dev-key-change-me")
+
+    # --- Retention / privacy ---
+    # Documents older than this are eligible for automatic purge via
+    # POST /admin/retention/run (see app/retention.py). None disables it.
+    retention_days: int | None = _int_or_none("RETENTION_DAYS")
+
+    # --- Evaluation ---
+    eval_rubric_path: str = os.getenv("EVAL_RUBRIC_PATH", "config/eval_rubric.yaml")
+    pricing_table_path: str = os.getenv("PRICING_TABLE_PATH", "config/pricing.yaml")
 
 
 settings = Settings()

@@ -1,0 +1,5 @@
+[tool.ruff.lint.flake8-bugbear]
+# fastapi.Depends(...) (and our own Depends-returning factory,
+# app.auth.require_role) are meant to be called in argument defaults --
+# that's how FastAPI's dependency injection works, not a mutable-default bug.
+extend-immutable-calls = ["fastapi.Depends", "app.auth.require_role"]
