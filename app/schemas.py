@@ -15,6 +15,7 @@ class IngestRequest(BaseModel):
 class IngestResponse(BaseModel):
     document_id: str
     num_chunks: int
+    status: str
 
 
 class QueryRequest(BaseModel):

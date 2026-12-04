@@ -34,5 +34,12 @@ class Settings:
     mlflow_tracking_uri: str = os.getenv("MLFLOW_TRACKING_URI", "sqlite:///./data/mlflow.db")
     mlflow_experiment_name: str = os.getenv("MLFLOW_EXPERIMENT_NAME", "agentic-rag-qa")
 
+    # --- Kafka (async document ingestion) ---
+    # Leave unset to index synchronously in-process (no broker required) --
+    # same mock-mode philosophy as GROQ_API_KEY above (see app/kafka_producer.py).
+    kafka_bootstrap_servers: str | None = os.getenv("KAFKA_BOOTSTRAP_SERVERS") or None
+    kafka_ingestion_topic: str = os.getenv("KAFKA_INGESTION_TOPIC", "document-ingestion-requests")
+    kafka_completed_topic: str = os.getenv("KAFKA_COMPLETED_TOPIC", "document-ingestion-completed")
+
 
 settings = Settings()

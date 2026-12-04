@@ -23,6 +23,9 @@ requests>=2.31.0
 # MLOps / experiment tracking
 mlflow>=2.12.0
 
+# Event streaming (async document ingestion)
+kafka-python>=2.0.2
+
 # Testing
 pytest>=8.0.0
 httpx>=0.27.0

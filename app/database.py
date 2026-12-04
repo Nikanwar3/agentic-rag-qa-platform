@@ -12,7 +12,7 @@ via the ORM's func.* helpers rather than hand-rolled Python aggregation.
 """
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import (
     Boolean,
@@ -40,7 +40,7 @@ class Base(DeclarativeBase):
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Document(Base):
@@ -50,6 +50,8 @@ class Document(Base):
     source_type: Mapped[str] = mapped_column(String)  # "url" | "text" | "file"
     source_ref: Mapped[str] = mapped_column(String)
     num_chunks: Mapped[int] = mapped_column(Integer)
+    # "processing" (queued on Kafka, index not built yet) | "ready" | "failed"
+    status: Mapped[str] = mapped_column(String, default="ready")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
 
     queries: Mapped[list["QueryLog"]] = relationship(back_populates="document")
@@ -93,12 +95,26 @@ def init_db() -> None:
     Base.metadata.create_all(engine)
 
 
-def log_document(source_type: str, source_ref: str, num_chunks: int) -> str:
+def log_document(source_type: str, source_ref: str, num_chunks: int, status: str = "ready") -> str:
     with SessionLocal() as db:
-        doc = Document(source_type=source_type, source_ref=source_ref, num_chunks=num_chunks)
+        doc = Document(source_type=source_type, source_ref=source_ref, num_chunks=num_chunks, status=status)
         db.add(doc)
         db.commit()
         return doc.id
+
+
+def update_document_status(document_id: str, status: str) -> None:
+    with SessionLocal() as db:
+        doc = db.get(Document, document_id)
+        if doc is not None:
+            doc.status = status
+            db.commit()
+
+
+def get_document_status(document_id: str) -> str | None:
+    with SessionLocal() as db:
+        doc = db.get(Document, document_id)
+        return doc.status if doc is not None else None
 
 
 def log_query(document_id: str, question: str, answer: str, retrieval_attempts: int,

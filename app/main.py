@@ -9,15 +9,17 @@ import time
 
 from fastapi import FastAPI, HTTPException
 
-from app import mlflow_tracker
+from app import kafka_producer, mlflow_tracker
 from app.agent import answer_question
 from app.config import settings
 from app.database import (
     get_analytics,
+    get_document_status,
     get_recent_queries,
     init_db,
     log_document,
     log_query,
+    update_document_status,
 )
 from app.document_processor import (
     chunk_text,
@@ -52,14 +54,36 @@ async def ingest_document(req: IngestRequest):
     if not chunks:
         raise HTTPException(status_code=400, detail="No chunks produced from document text")
 
-    document_id = log_document(source_type, source_ref, len(chunks))
-    build_and_persist_index(document_id, chunks)
+    document_id = log_document(source_type, source_ref, len(chunks), status="processing")
 
-    return IngestResponse(document_id=document_id, num_chunks=len(chunks))
+    if kafka_producer.publish_ingestion_event(document_id, chunks):
+        # Embedding + FAISS indexing happens off the request thread, in
+        # app/kafka_consumer.py -- the caller polls /documents/{id}/status.
+        status = "processing"
+    else:
+        build_and_persist_index(document_id, chunks)
+        status = "ready"
+        update_document_status(document_id, status)
+
+    return IngestResponse(document_id=document_id, num_chunks=len(chunks), status=status)
+
+
+@app.get("/documents/{document_id}/status")
+async def document_status(document_id: str):
+    status = get_document_status(document_id)
+    if status is None:
+        raise HTTPException(status_code=404, detail="Unknown document_id")
+    return {"document_id": document_id, "status": status}
 
 
 @app.post("/query", response_model=QueryResponse)
 async def query_document(req: QueryRequest):
+    status = get_document_status(req.document_id)
+    if status is None:
+        raise HTTPException(status_code=404, detail="Unknown document_id")
+    if status != "ready":
+        raise HTTPException(status_code=409, detail=f"Document is not ready for querying (status={status})")
+
     start = time.time()
 
     with mlflow_tracker.start_run(run_name=f"query-{req.document_id[:8]}"):
