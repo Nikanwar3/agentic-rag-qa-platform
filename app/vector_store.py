@@ -32,6 +32,15 @@ def _paths(document_id: str) -> tuple[str, str]:
     return f"{base}.faiss", f"{base}.chunks.json"
 
 
+def delete_index(document_id: str) -> None:
+    """Remove a document's persisted FAISS index + chunk text from disk --
+    the vector-store half of document deletion/redaction (see
+    app/retention.py). Safe to call even if the index was never built."""
+    for path in _paths(document_id):
+        if os.path.exists(path):
+            os.remove(path)
+
+
 def _normalize(vectors: np.ndarray) -> np.ndarray:
     norms = np.linalg.norm(vectors, axis=1, keepdims=True)
     norms[norms == 0] = 1e-8
@@ -51,7 +60,13 @@ def build_and_persist_index(document_id: str, chunks: list[str]) -> None:
         json.dump(chunks, f)
 
 
-def query_top_chunks(document_id: str, query: str, top_k: int = 3) -> str:
+def search(document_id: str, query: str, top_k: int = 3) -> list[tuple[int, str]]:
+    """Return the top-k (chunk_index, chunk_text) pairs for `query`, ranked
+    by cosine similarity. Indices are positions into the document's chunk
+    list as persisted by build_and_persist_index -- used by the evaluation
+    harness (app/evaluation/metrics.py) to compute rank-aware retrieval
+    metrics (Precision@K, Recall@K, MRR) against keyword-labeled ground
+    truth."""
     index_path, chunks_path = _paths(document_id)
     if not os.path.exists(index_path):
         raise ValueError(f"No index found for document_id={document_id!r}. Ingest it first.")
@@ -65,4 +80,30 @@ def query_top_chunks(document_id: str, query: str, top_k: int = 3) -> str:
     top_k = min(top_k, len(chunks))
     _, indices = index.search(query_vec, top_k)
 
-    return "\n\n".join(chunks[i] for i in indices[0] if 0 <= i < len(chunks))
+    return [(int(i), chunks[i]) for i in indices[0] if 0 <= i < len(chunks)]
+
+
+def query_top_chunks(document_id: str, query: str, top_k: int = 3) -> str:
+    return "\n\n".join(chunk for _, chunk in search(document_id, query, top_k))
+
+
+def load_chunks(document_id: str) -> list[str]:
+    _, chunks_path = _paths(document_id)
+    with open(chunks_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def embed_texts(texts: list[str]) -> np.ndarray:
+    """Public, normalized embeddings for arbitrary text, reusing the same
+    lazily-loaded SentenceTransformer singleton as the index itself. Used by
+    app/evaluation/metrics.py for embedding-based semantic similarity (answer
+    relevance, correctness) without loading a second model."""
+    model = _get_model()
+    return _normalize(np.asarray(model.encode(list(texts)), dtype="float32"))
+
+
+def cosine_similarity(text_a: str, text_b: str) -> float:
+    if not text_a.strip() or not text_b.strip():
+        return 0.0
+    vecs = embed_texts([text_a, text_b])
+    return float(np.dot(vecs[0], vecs[1]))
