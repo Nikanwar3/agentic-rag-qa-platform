@@ -1,0 +1,32 @@
+# LLM-as-a-judge rubric (app/evaluation/judge.py). Edit criteria, weights, or
+# the scoring scale here -- no code changes required, the judge prompt and
+# the overall-score weighting are both built from this file at runtime.
+criteria:
+  correctness:
+    description: >-
+      Does the answer state the same facts as the reference answer, with no
+      contradictions or factual errors?
+    weight: 0.4
+  faithfulness:
+    description: >-
+      Is every claim in the answer directly supported by the provided
+      context, with nothing fabricated or added from outside knowledge?
+    weight: 0.3
+  relevance:
+    description: >-
+      Does the answer directly address what was asked, without padding,
+      hedging, or irrelevant tangents?
+    weight: 0.2
+  completeness:
+    description: >-
+      Does the answer cover the key point(s) needed to fully answer the
+      question (not just a partially correct fragment)?
+    weight: 0.1
+
+scale:
+  min: 1
+  max: 5
+
+# Overall weighted score (on the scale above) at or above which an answer is
+# considered a passing grade.
+pass_threshold: 3.5
