@@ -3,10 +3,16 @@ LLM client (Groq, via the OpenAI-compatible API) with a deterministic mock
 fallback when no GROQ_API_KEY is configured. This keeps tests, the
 evaluation script, and local demos runnable with zero API keys, while
 production use gets the real model.
+
+Every call that reaches an LLM (real or mock) records its token usage via
+app/cost_tracking.py: real calls use the provider-reported usage figures,
+mock calls record a heuristic token-count estimate so cost reporting still
+works end to end with zero external services.
 """
 
 import re
 
+from app import cost_tracking
 from app.config import settings
 
 _client = None
@@ -30,7 +36,31 @@ def _chat(prompt: str, max_tokens: int = 150, temperature: float = 0.0) -> str |
         temperature=temperature,
         max_tokens=max_tokens,
     )
-    return (response.choices[0].message.content or "").strip()
+    text = (response.choices[0].message.content or "").strip()
+    usage = getattr(response, "usage", None)
+    if usage is not None:
+        cost_tracking.record(settings.llm_model, usage.prompt_tokens, usage.completion_tokens, estimated=False)
+    else:
+        cost_tracking.record(
+            settings.llm_model, cost_tracking.estimate_tokens(prompt), cost_tracking.estimate_tokens(text),
+            estimated=True,
+        )
+    return text
+
+
+def _record_mock_usage(prompt: str, output: str) -> None:
+    cost_tracking.record(
+        settings.llm_model, cost_tracking.estimate_tokens(prompt), cost_tracking.estimate_tokens(output),
+        estimated=True,
+    )
+
+
+def raw_chat(prompt: str, max_tokens: int = 300, temperature: float = 0.0) -> str | None:
+    """Thin public wrapper around _chat for callers (e.g. app/evaluation/judge.py)
+    that need a free-form completion rather than one of the typed helpers
+    below. Returns None in mock mode -- callers must supply their own
+    heuristic fallback, same contract as the typed helpers."""
+    return _chat(prompt, max_tokens=max_tokens, temperature=temperature)
 
 
 def _keywords(text: str) -> set[str]:
@@ -62,35 +92,45 @@ def _mock_generate_answer(question: str, context: str) -> str:
     return "Not mentioned in the document."
 
 
+def _mock_check_grounded(claim: str, context: str) -> bool:
+    if not context.strip():
+        return False
+    return bool(_keywords(claim) & _keywords(context))
+
+
 # ---- public API used by app/agent.py ----
 
 def grade_relevance(question: str, context: str) -> bool:
     """Does the retrieved context actually contain an answer to the question?"""
     if not context.strip():
         return False
-    result = _chat(
+    prompt = (
         f"Context:\n{context}\n\nQuestion: {question}\n\n"
         "Does the context contain enough information to answer the question? "
-        "Reply with exactly one word: YES or NO.",
-        max_tokens=3,
+        "Reply with exactly one word: YES or NO."
     )
+    result = _chat(prompt, max_tokens=3)
     if result is None:
-        return _mock_grade_relevance(question, context)
+        answer = _mock_grade_relevance(question, context)
+        _record_mock_usage(prompt, "YES" if answer else "NO")
+        return answer
     return result.strip().upper().startswith("Y")
 
 
 def rewrite_query(question: str, context: str) -> str:
     """Reformulate the question into a better retrieval query, given that the
     first retrieval attempt came back irrelevant."""
-    result = _chat(
+    prompt = (
         f"The following retrieved context did not answer the question.\n\n"
         f"Context:\n{context}\n\nOriginal question: {question}\n\n"
         "Rewrite the question as a short, keyword-rich search query likely to "
-        "retrieve the relevant passage. Reply with only the rewritten query.",
-        max_tokens=40,
+        "retrieve the relevant passage. Reply with only the rewritten query."
     )
+    result = _chat(prompt, max_tokens=40)
     if result is None:
-        return _mock_rewrite_query(question)
+        answer = _mock_rewrite_query(question)
+        _record_mock_usage(prompt, answer)
+        return answer
     return result.strip()
 
 
@@ -98,13 +138,32 @@ def generate_answer(question: str, context: str) -> str:
     """Answer the question using only the retrieved context."""
     if not context.strip():
         return "Not mentioned in the document."
-    result = _chat(
+    prompt = (
         f"Answer the question using only the context below. If the answer "
         f"isn't in the context, reply exactly: \"Not mentioned in the document.\"\n\n"
         f"Context:\n{context}\n\nQuestion: {question}\n\n"
-        "Answer in 1-2 concise sentences, under 40 words.",
-        max_tokens=100,
+        "Answer in 1-2 concise sentences, under 40 words."
     )
+    result = _chat(prompt, max_tokens=100)
     if result is None:
-        return _mock_generate_answer(question, context)
+        answer = _mock_generate_answer(question, context)
+        _record_mock_usage(prompt, answer)
+        return answer
     return result
+
+
+def check_grounded(claim: str, context: str) -> bool:
+    """Is `claim` (typically one sentence of a generated answer) supported by
+    the retrieved context? Used for hallucination/groundedness checks (see
+    app/evaluation/hallucination.py)."""
+    prompt = (
+        f"Context:\n{context}\n\nClaim: {claim}\n\n"
+        "Is the claim directly supported by the context? Reply with exactly "
+        "one word: YES or NO."
+    )
+    result = _chat(prompt, max_tokens=3)
+    if result is None:
+        answer = _mock_check_grounded(claim, context)
+        _record_mock_usage(prompt, "YES" if answer else "NO")
+        return answer
+    return result.strip().upper().startswith("Y")

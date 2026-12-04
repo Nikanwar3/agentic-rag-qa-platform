@@ -1,0 +1,27 @@
+# Price table for token-based cost accounting (app/cost_tracking.py).
+#
+# Prices are USD per 1,000 tokens. Keys are matched against settings.llm_model
+# (exact match first, then a prefix match, then "default"). Edit this file to
+# reflect current provider pricing -- no code changes required.
+models:
+  llama3-8b-8192:
+    prompt_price_per_1k: 0.00005
+    completion_price_per_1k: 0.00008
+  llama3-70b-8192:
+    prompt_price_per_1k: 0.00059
+    completion_price_per_1k: 0.00079
+  llama-3.1-8b-instant:
+    prompt_price_per_1k: 0.00005
+    completion_price_per_1k: 0.00008
+  llama-3.3-70b-versatile:
+    prompt_price_per_1k: 0.00059
+    completion_price_per_1k: 0.00079
+  gpt-4o-mini:
+    prompt_price_per_1k: 0.00015
+    completion_price_per_1k: 0.0006
+  gpt-4o:
+    prompt_price_per_1k: 0.0025
+    completion_price_per_1k: 0.01
+  default:
+    prompt_price_per_1k: 0.0001
+    completion_price_per_1k: 0.0002
