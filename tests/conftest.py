@@ -13,4 +13,7 @@ _TEST_DIR = tempfile.mkdtemp(prefix="agentic_rag_test_")
 os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DIR}/test_app.db"
 os.environ["INDEX_DIR"] = f"{_TEST_DIR}/indexes"
 os.environ["MLFLOW_TRACKING_URI"] = f"sqlite:///{_TEST_DIR}/test_mlflow.db"
+os.environ["DEFAULT_ADMIN_API_KEY"] = "test-admin-key"
 os.environ.pop("GROQ_API_KEY", None)
+
+ADMIN_HEADERS = {"X-API-Key": "test-admin-key"}

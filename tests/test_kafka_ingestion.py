@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from app import kafka_producer
 from app.kafka_consumer import process_message
 from app.main import app
+from tests.conftest import ADMIN_HEADERS
 
 client = TestClient(app)
 
@@ -37,12 +38,12 @@ def test_publish_ingestion_event_disabled_by_default():
 
 
 def test_ingest_without_kafka_is_immediately_ready():
-    resp = client.post("/documents/ingest", json={"text": SAMPLE_TEXT})
+    resp = client.post("/documents/ingest", json={"text": SAMPLE_TEXT}, headers=ADMIN_HEADERS)
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ready"
 
-    status_resp = client.get(f"/documents/{body['document_id']}/status")
+    status_resp = client.get(f"/documents/{body['document_id']}/status", headers=ADMIN_HEADERS)
     assert status_resp.status_code == 200
     assert status_resp.json()["status"] == "ready"
 
@@ -51,7 +52,7 @@ def test_async_ingestion_flow_via_fake_kafka(monkeypatch):
     fake = FakeProducer()
     monkeypatch.setattr(kafka_producer, "_get_producer", lambda: fake)
 
-    ingest_resp = client.post("/documents/ingest", json={"text": SAMPLE_TEXT})
+    ingest_resp = client.post("/documents/ingest", json={"text": SAMPLE_TEXT}, headers=ADMIN_HEADERS)
     assert ingest_resp.status_code == 200
     body = ingest_resp.json()
     assert body["status"] == "processing"
@@ -62,7 +63,7 @@ def test_async_ingestion_flow_via_fake_kafka(monkeypatch):
     query_resp = client.post("/query", json={
         "document_id": document_id,
         "question": "How many days a week can employees work remotely?",
-    })
+    }, headers=ADMIN_HEADERS)
     assert query_resp.status_code == 409
 
     assert len(fake.sent) == 1
@@ -73,17 +74,19 @@ def test_async_ingestion_flow_via_fake_kafka(monkeypatch):
     # Simulate the worker consuming that same event.
     process_message(payload)
 
-    status_resp = client.get(f"/documents/{document_id}/status")
+    status_resp = client.get(f"/documents/{document_id}/status", headers=ADMIN_HEADERS)
     assert status_resp.json()["status"] == "ready"
 
     query_resp = client.post("/query", json={
         "document_id": document_id,
         "question": "How many days a week can employees work remotely?",
-    })
+    }, headers=ADMIN_HEADERS)
     assert query_resp.status_code == 200
     assert query_resp.json()["answer"]
 
 
 def test_query_unknown_document_still_returns_404(monkeypatch):
-    resp = client.post("/query", json={"document_id": "does-not-exist", "question": "Anything?"})
+    resp = client.post(
+        "/query", json={"document_id": "does-not-exist", "question": "Anything?"}, headers=ADMIN_HEADERS,
+    )
     assert resp.status_code == 404
